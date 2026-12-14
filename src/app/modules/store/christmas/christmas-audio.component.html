@@ -1,0 +1,27 @@
+@if (open()) {
+<aside class="xa-invite" aria-label="Invitación navideña">
+  <button type="button" class="xa-close" (click)="dismiss()" aria-label="Cerrar invitación navideña">✕</button>
+  <p class="xa-title">¡La magia de la Navidad llegó a Play Land! 🎄</p>
+  <button type="button" class="xa-btn" [class.xa-playing]="playing()" (click)="toggle()"
+    [attr.aria-pressed]="playing()">
+    <ng-container *ngTemplateOutlet="bell" />
+    {{ playing() ? 'Silenciar' : 'Escuchar magia navideña' }}
+  </button>
+</aside>
+} @else {
+<button type="button" class="xa-fab" [class.xa-playing]="playing()" (click)="toggle()" [attr.aria-pressed]="playing()"
+  [attr.aria-label]="playing() ? 'Silenciar campanitas navideñas' : 'Escuchar magia navideña'"
+  [attr.title]="playing() ? 'Silenciar' : 'Escuchar magia navideña'">
+  <ng-container *ngTemplateOutlet="bell" />
+</button>
+}
+
+<span class="xa-sr-only" aria-live="polite">{{ playing() ? 'Sonando campanitas navideñas' : '' }}</span>
+
+<ng-template #bell>
+  <svg class="xa-bell" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+  </svg>
+</ng-template>

@@ -1,0 +1,228 @@
+<div class="rm-overlay" (click)="intentarCerrar()">
+  <div class="rm-modal" role="dialog" aria-modal="true" aria-labelledby="rm-titulo" (click)="$event.stopPropagation()"
+    [class.rm-especial]="especial() && estado() === 'resultado'">
+
+    <div class="rm-deco" aria-hidden="true">
+      <span class="rm-blob rm-blob-pink"></span>
+      <span class="rm-blob rm-blob-yellow"></span>
+      <span class="rm-blob rm-blob-blue"></span>
+    </div>
+
+    <!-- CABECERA -->
+    <header class="rm-header">
+      <img [src]="logo" alt="Play Land" class="rm-logo" width="120" height="120" />
+      <div class="rm-heading">
+        <h2 id="rm-titulo" class="rm-title">¡Gira y gana!</h2>
+        <p class="rm-subtitle">Juega, participa y descubre tu premio sorpresa</p>
+      </div>
+      <div class="rm-header-actions">
+        <button type="button" class="rm-icon-btn" (click)="alternarSonido()" [attr.aria-pressed]="!silenciado()"
+          [attr.aria-label]="silenciado() ? 'Activar sonido' : 'Silenciar sonido'"
+          [attr.title]="silenciado() ? 'Activar sonido' : 'Silenciar'">
+          @if (silenciado()) {
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+          } @else {
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M19 5a10 10 0 0 1 0 14" />
+          </svg>
+          }
+        </button>
+        <button type="button" class="rm-icon-btn" (click)="intentarCerrar()" [disabled]="ocupado()"
+          aria-label="Cerrar">✕</button>
+      </div>
+    </header>
+
+    <div class="rm-body">
+
+      <!-- RULETA -->
+      <section class="rm-wheel-col" aria-label="Ruleta de premios">
+        <div class="rm-wheel" [class.rm-spinning]="estado() === 'girando'"
+          [class.rm-won]="estado() === 'resultado' && resultado()?.premio?.tipo !== 'NINGUNO'"
+          [attr.data-rotacion]="rotacion()" [attr.data-bajo-indicador]="segmentoBajoIndicador()">
+
+          <!-- Aro con luces LED (fijo) -->
+          <svg class="rm-ring" viewBox="0 0 400 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="rm-aro" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1E88E5" />
+                <stop offset=".5" stop-color="#1565C0" />
+                <stop offset="1" stop-color="#8E24AA" />
+              </linearGradient>
+            </defs>
+            <circle [attr.cx]="centro" [attr.cy]="centro" r="199" fill="url(#rm-aro)" />
+            <circle [attr.cx]="centro" [attr.cy]="centro" r="183" fill="#ffffff" />
+            @for (l of leds; track $index) {
+            <circle class="rm-led" [class.rm-led-alt]="$index % 2 === 1" [attr.cx]="l.x" [attr.cy]="l.y" r="4.6" />
+            }
+          </svg>
+
+          <!-- Disco giratorio -->
+          <div class="rm-disc-clip">
+          <div class="rm-disc" [style.transform]="'rotate(' + rotacion() + 'deg)'">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Segmentos de premios proporcionales a su probabilidad">
+              <defs>
+                @for (s of gradientes(); track s.key) {
+                <radialGradient [attr.id]="'rm-g-' + s.key" cx="200" cy="200" r="180" gradientUnits="userSpaceOnUse">
+                  <stop offset=".25" [attr.stop-color]="s.colorB" />
+                  <stop offset="1" [attr.stop-color]="s.colorA" />
+                </radialGradient>
+                }
+              </defs>
+              @for (s of segmentos(); track $index) {
+              <path class="rm-seg" [attr.d]="s.path" [attr.fill]="'url(#rm-g-' + s.key + ')'"
+                [attr.data-key]="s.key" [attr.data-inicio]="s.inicio" [attr.data-fin]="s.fin" />
+              }
+              @for (s of segmentos(); track $index) {
+              <g [attr.transform]="transformEtiqueta(s)" [attr.fill]="s.texto" class="rm-seg-text">
+                @for (t of s.textos; track $index) {
+                <text [attr.x]="xEtiqueta(s, t.r)" [attr.y]="centro + (t.off ?? 0)" [attr.font-size]="t.size"
+                  text-anchor="middle" dominant-baseline="central">{{ t.t }}</text>
+                }
+              </g>
+              }
+            </svg>
+          </div>
+          </div>
+
+          <!-- Centro con logo -->
+          <div class="rm-hub">
+            <img [src]="logo" alt="" width="120" height="120" />
+          </div>
+
+          <!-- Indicador -->
+          <div class="rm-pointer" #indicador aria-hidden="true">
+            <svg viewBox="0 0 40 52">
+              <path d="M20 50 L4 18 A17 17 0 1 1 36 18 Z" fill="#EC407A" stroke="#ffffff" stroke-width="4"
+                stroke-linejoin="round" />
+              <circle cx="20" cy="17" r="6" fill="#ffffff" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMNA IZQUIERDA: mascota + formulario / resultado -->
+      <section class="rm-side">
+        <div class="rm-mascot-zone">
+          <img [src]="mascota" alt="Monstruito de Play Land" [attr.data-reaccion]="reaccion()"
+            [class]="'rm-mascot rm-mascot-' + reaccion()" width="560" height="479" />
+          <img src="/assets/navidad/gifts.webp" alt="" aria-hidden="true" class="rm-gifts" width="260" height="180" />
+        </div>
+
+        @switch (estado()) {
+        @case ('cargando') {
+        <p class="rm-loading" role="status">Preparando la ruleta…</p>
+        }
+        @case ('error-config') {
+        <div class="rm-card">
+          <p class="rm-error" role="alert">{{ error() }}</p>
+          <button type="button" class="rm-cta" (click)="cargarConfig()">Reintentar</button>
+        </div>
+        }
+        @case ('resultado') {
+        @if (resultado(); as r) {
+        <div class="rm-result" role="status" aria-live="polite" [attr.data-premio]="r.premio.key">
+          @if (r.repetido) {
+          <p class="rm-notice">Este número ya participó en esta campaña. Esto fue lo que te salió:</p>
+          }
+          @if (r.prueba) {
+          <p class="rm-badge-prueba">Modo prueba (personal de la tienda)</p>
+          }
+          <p class="rm-result-kicker">{{ r.premio.tipo === 'NINGUNO' ? '¡Gracias por jugar!' : 'Tu premio' }}</p>
+          <h3 class="rm-result-title">{{ r.premio.etiqueta }}</h3>
+          <p class="rm-result-msg">{{ r.premio.mensaje }}</p>
+
+          @if (r.cupon; as c) {
+          <div class="rm-coupon">
+            <span class="rm-coupon-label">{{ c.tipo === 'OBSEQUIO' ? 'Código de tu obsequio' : 'Tu cupón' }}</span>
+            <div class="rm-coupon-row">
+              <code class="rm-coupon-code">{{ c.codigo }}</code>
+              @if (!r.repetido) {
+              <button type="button" class="rm-copy" (click)="copiarCupon()">
+                {{ copiado() ? '¡Copiado!' : 'Copiar' }}
+              </button>
+              }
+            </div>
+            @if (r.repetido) {
+            <p class="rm-coupon-gift">Por seguridad ocultamos parte del código. Búscalo en tu WhatsApp o preséntate en tienda con tu número.</p>
+            }
+            @if (c.obsequio) {
+            <p class="rm-coupon-gift">{{ c.obsequio }}</p>
+            }
+            <ul class="rm-conditions">
+              @for (cond of c.condiciones; track $index) {
+              <li>{{ cond }}</li>
+              }
+            </ul>
+          </div>
+          }
+
+          @if (r.cupon && !r.repetido && whatsappTienda()) {
+          <button type="button" class="rm-whatsapp" (click)="enviarWhatsapp()">
+            <img src="/assets/imagenes/whatsapp.png" alt="" width="22" height="22" />
+            Guardar mi cupón en WhatsApp
+          </button>
+          }
+          <button type="button" class="rm-secondary" (click)="intentarCerrar()">Volver a la tienda</button>
+        </div>
+        }
+        }
+        @default {
+        <form class="rm-form" (submit)="$event.preventDefault(); jugar()" novalidate>
+          <label for="rm-telefono" class="rm-label">Tu número de celular</label>
+          <div class="rm-phone" [class.rm-phone-error]="!!error()">
+            <span class="rm-prefix">+591</span>
+            <input #telefonoInput id="rm-telefono" type="tel" inputmode="numeric" autocomplete="tel-national"
+              maxlength="8" placeholder="70000000" [value]="telefono()" (input)="onTelefono($event)"
+              [disabled]="ocupado() || !campaniaActiva()" aria-describedby="rm-ayuda rm-error" />
+          </div>
+
+          @if (error()) {
+          <p id="rm-error" class="rm-error" role="alert">{{ error() }}</p>
+          }
+          @if (!campaniaActiva()) {
+          <p class="rm-error" role="alert">La campaña no está activa en este momento.</p>
+          }
+
+          <button type="submit" class="rm-cta" [disabled]="ocupado() || !campaniaActiva()">
+            @switch (estado()) {
+            @case ('verificando') { Verificando… }
+            @case ('girando') { ¡Girando! }
+            @default { Girar ruleta }
+            }
+          </button>
+          <p id="rm-ayuda" class="rm-help">Una sola participación por número de celular.</p>
+        </form>
+        }
+        }
+      </section>
+    </div>
+
+    <p class="rm-nota">
+      <span aria-hidden="true">✨</span>
+      Descuentos válidos en todos los productos, excepto autos grandes a batería para niños y parques.
+    </p>
+
+    <!-- Confeti -->
+    @if (confeti().length) {
+    <div class="rm-confetti" aria-hidden="true">
+      @for (p of confeti(); track $index) {
+      <span [style.left.%]="p.x" [style.background]="p.color" [style.width.px]="p.w" [style.height.px]="p.h"
+        [style.animation-delay.s]="p.delay" [style.animation-duration.s]="p.dur" [style.--rot.deg]="p.rot"
+        [style.--drift.px]="p.drift"></span>
+      }
+    </div>
+    }
+
+    @if (especial() && estado() === 'resultado') {
+    <div class="rm-wow" aria-hidden="true">¡WOW!</div>
+    }
+  </div>
+</div>

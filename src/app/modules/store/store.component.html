@@ -3,11 +3,19 @@
 
   <!-- HERO BANNER -->
   <section class="hero-banner">
+    @if (christmas.enabled) {
+    <app-christmas-decor />
+    }
     <div class="hero-inner">
 
       <!-- Columna Logo -->
       <div class="hero-logo-col">
-        <img src="/assets/imagenes/logo-transparent.png" alt="Play Land Logo" class="hero-logo-img max-sm:w-[180px]" />
+        <div class="hero-logo-frame">
+          <img src="/assets/imagenes/logo-transparent.png" alt="Play Land Logo" class="hero-logo-img max-sm:w-[180px]" />
+          @if (christmas.enabled) {
+          <img [src]="christmas.assetsPath + '/santa-hat.webp'" alt="" aria-hidden="true" class="xmas-hat" width="220" height="180" />
+          }
+        </div>
       </div>
 
       <!-- Columna Texto -->
@@ -51,7 +59,7 @@
         <span class="ribbon-emoji">📍</span>
         <div class="ribbon-card-body">
           <span class="ribbon-card-label">¡Visítanos!</span>
-          <span class="ribbon-card-text">Calle Junín, Pasaje San Rafael N° 2</span>
+          <span class="ribbon-card-text">Calle Junín N° 164</span>
         </div>
         <span class="ribbon-card-cta">Ver mapa →</span>
       </div>
@@ -235,21 +243,31 @@
   <!-- MODAL MAPA -->
   @if (viewMap) {
   <div class="modal-overlay" (click)="viewMap = false">
-    <div class="modal-box modal-map !bg-white !bg-opacity-100 max-sm:rounded-[20px]" (click)="$event.stopPropagation()"
-      role="dialog" aria-modal="true">
+    <div class="modal-map" (click)="$event.stopPropagation()" role="dialog" aria-modal="true"
+      aria-label="Ubicación de Play Land">
+      <span class="map-deco map-deco-blue" aria-hidden="true"></span>
+      <span class="map-deco map-deco-pink" aria-hidden="true"></span>
+      <span class="map-deco map-deco-yellow" aria-hidden="true"></span>
       <button class="modal-close" (click)="viewMap = false" aria-label="Cerrar">✕</button>
-      <div class="map-header">
-        <img src="/assets/imagenes/logo.png" alt="Play Land Logo" class="map-logo" />
-        <h3 class="map-title">📍 Encuéntranos aquí</h3>
-        <p class="map-address">Calle Junín, Pasaje San Rafael N° 2, Sucre</p>
-      </div>
+
+      <img src="/assets/imagenes/logo.png" alt="Play Land" class="map-logo" />
+
       <div class="map-wrapper">
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d891.3113844239632!2d-65.25758475065233!3d-19.04176777877487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m11!3e6!4m3!3m2!1d-19.020444599999998!2d-65.2749437!4m5!1s0x93fbcf5e5d7cb2ff%3A0x6e92dff3389b52fd!2sJunin%202%2C%20Sucre!3m2!1d-19.0417678!2d-65.2563937!5e1!3m2!1ses!2sbo!4v1768446772169!5m2!1ses!2sbo"
-          width="100%" height="300" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade" title="Mapa Play Land Sucre">
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.4965029889895!2d-65.25935548869771!3d-19.0418958111951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93fbcf5e5d7cb2ff%3A0x6e92dff3389b52fd!2sJugueteria%20Play%20Land!5e0!3m2!1ses-419!2sbo!4v1796872594647!5m2!1ses-419!2sbo"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa Play Land Sucre">
         </iframe>
       </div>
+
+      <a class="map-open-btn" href="https://maps.app.goo.gl/PG1qCfWXqK1vPyK1A" target="_blank"
+        rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="3 11 22 2 13 21 11 13 3 11" />
+        </svg>
+        Abrir en Google Maps
+      </a>
     </div>
   </div>
   }
@@ -273,6 +291,29 @@
       <span class="footer-copy text-[rgba(255,255,255,.7)]">Todos los derechos reservados © 2025</span>
     </div>
   </footer>
+
+  @if (christmas.enabled) {
+  <app-christmas-audio />
+  }
+
+  <!-- RULETA PROMOCIONAL -->
+  @if (seleccionado === null && !viewRuleta) {
+  <button type="button" id="ruleta-fab" class="ruleta-fab" (click)="viewRuleta = true" aria-label="Abrir ruleta ¡Gira y gana!">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10.5" fill="#ffffff" />
+      <path d="M12 12 L12 2.5 A9.5 9.5 0 0 1 21.03 9.06 Z" fill="#1565C0" />
+      <path d="M12 12 L21.03 9.06 A9.5 9.5 0 0 1 17.58 19.69 Z" fill="#FFD600" />
+      <path d="M12 12 L17.58 19.69 A9.5 9.5 0 0 1 6.42 19.69 Z" fill="#00ACC1" />
+      <path d="M12 12 L6.42 19.69 A9.5 9.5 0 0 1 2.97 9.06 Z" fill="#8E24AA" />
+      <path d="M12 12 L2.97 9.06 A9.5 9.5 0 0 1 12 2.5 Z" fill="#EC407A" />
+      <circle cx="12" cy="12" r="2.6" fill="#ffffff" />
+    </svg>
+    <span class="ruleta-fab-label">¡Gira y gana!</span>
+  </button>
+  }
+  @if (viewRuleta) {
+  <app-ruleta-modal (cerrar)="viewRuleta = false" />
+  }
 
   <!-- BOTÓN FLOTANTE WHATSAPP -->
   @if (seleccionado === null) {

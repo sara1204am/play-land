@@ -1,0 +1,95 @@
+/*
+ * Tema navideño de la tienda. Todas las reglas dependen de la clase
+ * `christmas-theme` del host (activada desde christmas.config.ts),
+ * así que al desactivar el tema la tienda vuelve a su estilo permanente.
+ */
+
+/* ===== Gorrito de Papá Noel sobre el logo ===== */
+:host(.christmas-theme) .hero-logo-frame {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+}
+
+.xmas-hat {
+    position: absolute;
+    top: -3%;
+    left: 5%;
+    width: 46%;
+    height: auto;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
+    /* misma animación flotante del logo para que se muevan juntos */
+    animation: xmas-hat-float 4s ease-in-out infinite;
+}
+
+@keyframes xmas-hat-float {
+    0%, 100% { transform: translateY(0) rotate(-20deg); }
+    50% { transform: translateY(-12px) rotate(-20deg); }
+}
+
+/* ===== Categorías: copito de nieve en la esquina ===== */
+:host(.christmas-theme) .badge,
+:host(.christmas-theme) .category-link {
+    position: relative;
+}
+
+:host(.christmas-theme) .badge::after,
+:host(.christmas-theme) .category-link.active::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    background: url('/assets/navidad/snowflake.webp') center / contain no-repeat;
+    filter: drop-shadow(0 1px 2px rgba(13, 43, 84, .55));
+    pointer-events: none;
+}
+
+/* La lista de categorías recorta lo que sobresale: el copito va dentro del borde */
+:host(.christmas-theme) .category-link.active::after {
+    top: -2px;
+    right: 2px;
+}
+
+/* ===== Copos en espacios decorativos ===== */
+:host(.christmas-theme) .category-nav {
+    background:
+        url('/assets/navidad/snowflake-blue.webp') left 3% center / 22px no-repeat,
+        url('/assets/navidad/snowflake-blue.webp') right 3% center / 22px no-repeat,
+        #ffffff;
+}
+
+/* ===== Etiqueta de descuento: pequeño adorno ===== */
+:host(.christmas-theme) .badge-discount::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 4px;
+    vertical-align: -1px;
+    background: url('/assets/navidad/snowflake.webp') center / contain no-repeat;
+}
+
+@media (max-width: 640px) {
+    :host(.christmas-theme) .category-nav {
+        background: #ffffff;
+    }
+
+    :host(.christmas-theme) .badge::after,
+    :host(.christmas-theme) .category-link.active::after {
+        width: 13px;
+        height: 13px;
+        top: -4px;
+        right: -2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xmas-hat {
+        animation: none;
+        transform: rotate(-20deg);
+    }
+}

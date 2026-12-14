@@ -1,0 +1,30 @@
+<!-- Guirnalda de luces -->
+<div class="xd-garland">
+  @for (s of garlandSegments; track $index) {
+  <div class="xd-garland-seg">
+    <span class="xd-bulb"></span>
+    <span class="xd-bulb"></span>
+    <span class="xd-bulb"></span>
+  </div>
+  }
+</div>
+
+<!-- Moños en las esquinas superiores -->
+<img class="xd-bow xd-bow-left" [src]="assets + '/bow.webp'" alt="" width="180" height="170" />
+<img class="xd-bow xd-bow-right" [src]="assets + '/bow.webp'" alt="" width="180" height="170" />
+
+<!-- Nieve cayendo -->
+<div class="xd-snowfall">
+  @for (f of flakes; track $index) {
+  <span class="xd-flake" [class.xd-flake-icon]="f.icon" [style.left.%]="f.left" [style.width.px]="f.size"
+    [style.height.px]="f.size" [style.animation-duration.s]="f.duration" [style.animation-delay.s]="f.delay"
+    [style.--xd-drift.px]="f.drift"></span>
+  }
+</div>
+
+<!-- Escena inferior -->
+<img class="xd-item xd-tree-left" [src]="assets + '/tree.webp'" alt="" width="200" height="280" />
+<img class="xd-item xd-gifts" [src]="assets + '/gifts.webp'" alt="" width="260" height="180" />
+<img class="xd-item xd-snowman" [src]="assets + '/snowman.webp'" alt="" width="180" height="242" />
+<img class="xd-item xd-tree-right" [src]="assets + '/tree.webp'" alt="" width="200" height="280" />
+<img class="xd-snowbank" [src]="assets + '/snow-bank.webp'" alt="" width="1600" height="90" />

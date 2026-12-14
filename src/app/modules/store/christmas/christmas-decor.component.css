@@ -1,0 +1,219 @@
+/* Capa decorativa: nunca intercepta clics ni crea scroll. */
+:host {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+:host * {
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ===== GUIRNALDA DE LUCES ===== */
+.xd-garland {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    display: flex;
+    overflow: hidden;
+    z-index: 4;
+}
+
+.xd-garland-seg {
+    position: relative;
+    flex: 0 0 120px;
+    height: 24px;
+    border-bottom: 2.5px solid #1b4d2b;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.xd-bulb {
+    position: absolute;
+    width: 9px;
+    height: 13px;
+    margin-left: -4.5px;
+    border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
+    background: var(--xd-bulb, #FFD54F);
+}
+
+/* Casquillo */
+.xd-bulb::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    width: 5px;
+    height: 4px;
+    border-radius: 1px;
+    background: #2e4a35;
+}
+
+/* Halo de luz cálida: solo se anima la opacidad (barato para el navegador) */
+.xd-bulb::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--xd-glow, rgba(255, 213, 79, .85)) 0%, transparent 68%);
+    animation: xd-twinkle 2.2s ease-in-out infinite alternate;
+}
+
+.xd-bulb:nth-child(1) { left: 22%; top: 20px; transform: rotate(14deg); }
+.xd-bulb:nth-child(2) { left: 50%; top: 25px; }
+.xd-bulb:nth-child(3) { left: 78%; top: 20px; transform: rotate(-14deg); }
+
+/* Colores: cálidos + colores de marca */
+.xd-garland-seg:nth-child(3n+1) .xd-bulb:nth-child(1),
+.xd-garland-seg:nth-child(3n+2) .xd-bulb:nth-child(3),
+.xd-garland-seg:nth-child(3n) .xd-bulb:nth-child(2) {
+    --xd-bulb: #FF4F9A;
+    --xd-glow: rgba(255, 79, 154, .75);
+}
+
+.xd-garland-seg:nth-child(3n+1) .xd-bulb:nth-child(2),
+.xd-garland-seg:nth-child(3n+2) .xd-bulb:nth-child(1),
+.xd-garland-seg:nth-child(3n) .xd-bulb:nth-child(3) {
+    --xd-bulb: #FFD54F;
+    --xd-glow: rgba(255, 213, 79, .9);
+}
+
+.xd-garland-seg:nth-child(3n+1) .xd-bulb:nth-child(3),
+.xd-garland-seg:nth-child(3n+2) .xd-bulb:nth-child(2),
+.xd-garland-seg:nth-child(3n) .xd-bulb:nth-child(1) {
+    --xd-bulb: #4FC3F7;
+    --xd-glow: rgba(79, 195, 247, .75);
+}
+
+.xd-garland-seg:nth-child(even) .xd-bulb::after { animation-delay: -.7s; }
+.xd-garland-seg .xd-bulb:nth-child(2)::after { animation-duration: 2.8s; }
+.xd-garland-seg .xd-bulb:nth-child(3)::after { animation-delay: -1.4s; animation-duration: 1.9s; }
+
+@keyframes xd-twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+/* ===== MOÑOS ===== */
+.xd-bow {
+    position: absolute;
+    top: -6px;
+    width: 78px;
+    height: auto;
+    z-index: 5;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .25));
+    transform-origin: 50% 30%;
+    animation: xd-sway 5s ease-in-out infinite;
+}
+
+.xd-bow-left { left: 6px; }
+.xd-bow-right { right: 6px; animation-delay: -2.5s; }
+
+@keyframes xd-sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+
+/* ===== NIEVE ===== */
+.xd-snowfall {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 3;
+}
+
+.xd-flake {
+    position: absolute;
+    top: -24px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .55) 55%, transparent 72%);
+    opacity: .85;
+    will-change: transform;
+    animation-name: xd-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.xd-flake-icon {
+    border-radius: 0;
+    background: url('/assets/navidad/snowflake.webp') center / contain no-repeat;
+    opacity: .75;
+    transform-origin: center;
+}
+
+@keyframes xd-fall {
+    from { transform: translate3d(0, 0, 0) rotate(0deg); }
+    to { transform: translate3d(var(--xd-drift, 0px), 820px, 0) rotate(200deg); }
+}
+
+/* ===== ESCENA INFERIOR ===== */
+.xd-item {
+    position: absolute;
+    height: auto;
+    z-index: 11;
+    filter: drop-shadow(0 6px 8px rgba(13, 43, 84, .3));
+}
+
+.xd-tree-left { left: 1.5%; bottom: 22px; width: 96px; }
+.xd-gifts { left: calc(1.5% + 84px); bottom: 20px; width: 112px; }
+.xd-snowman {
+    right: calc(1.5% + 70px);
+    bottom: 24px;
+    width: 86px;
+    transform-origin: 50% 100%;
+    animation: xd-wobble 6s ease-in-out infinite;
+}
+.xd-tree-right { right: 1.5%; bottom: 22px; width: 78px; }
+
+@keyframes xd-wobble {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg); }
+}
+
+.xd-snowbank {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 46px;
+    z-index: 12;
+    object-fit: fill;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 1024px) {
+    .xd-gifts { width: 92px; left: calc(1.5% + 70px); }
+    .xd-tree-left { width: 80px; }
+    .xd-snowman { width: 70px; right: calc(1.5% + 58px); }
+    .xd-tree-right { width: 64px; }
+}
+
+/* ===== MÓVIL: menos decoración y menos partículas ===== */
+@media (max-width: 640px) {
+    .xd-garland { height: 30px; }
+    .xd-garland-seg { flex-basis: 84px; height: 16px; border-bottom-width: 2px; }
+    .xd-bulb { width: 7px; height: 10px; margin-left: -3.5px; }
+    .xd-bulb::before { left: 1.5px; width: 4px; height: 3px; }
+    .xd-bulb:nth-child(1), .xd-bulb:nth-child(3) { top: 12px; }
+    .xd-bulb:nth-child(2) { top: 16px; }
+
+    .xd-bow { width: 48px; top: -4px; }
+
+    .xd-flake:nth-child(n+13) { display: none; }
+
+    .xd-gifts { display: none; }
+    .xd-tree-left { width: 52px; left: 2%; bottom: 16px; }
+    .xd-snowman { width: 46px; right: 2%; bottom: 18px; }
+    .xd-tree-right { display: none; }
+    .xd-snowbank { height: 30px; }
+}
+
+/* ===== MOVIMIENTO REDUCIDO ===== */
+@media (prefers-reduced-motion: reduce) {
+    .xd-snowfall { display: none; }
+    .xd-bow, .xd-snowman, .xd-bulb::after { animation: none; }
+    .xd-bulb::after { opacity: .8; }
+}

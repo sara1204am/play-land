@@ -6,20 +6,27 @@ import { DropdownModule } from 'primeng/dropdown';
 import { SearchPipe } from './search.pipe';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { DecimalPipe, NgClass, NgOptimizedImage } from '@angular/common';
+import { CHRISTMAS_THEME } from './christmas/christmas.config';
+import { ChristmasDecorComponent } from './christmas/christmas-decor.component';
+import { ChristmasAudioComponent } from './christmas/christmas-audio.component';
+import { RuletaModalComponent } from './ruleta/ruleta-modal.component';
 
 @Component({
   selector: 'app-store',
   standalone: true,
-  imports: [FormsModule, DropdownModule, SearchPipe, ProgressSpinnerModule, NgClass, NgOptimizedImage, DecimalPipe],
+  imports: [FormsModule, DropdownModule, SearchPipe, ProgressSpinnerModule, NgClass, NgOptimizedImage, DecimalPipe, ChristmasDecorComponent, ChristmasAudioComponent, RuletaModalComponent],
   templateUrl: './store.component.html',
-  styleUrl: './store.component.css',
+  styleUrls: ['./store.component.css', './christmas/christmas-theme.css'],
   host: {
-    class: 'h-full'
+    class: 'h-full',
+    '[class.christmas-theme]': 'christmas.enabled'
   }
 })
 export class StoreComponent implements OnInit {
 
   private service: HomeService = inject(HomeService);
+
+  readonly christmas = CHRISTMAS_THEME;
 
   list: any = [];
 
@@ -68,6 +75,8 @@ export class StoreComponent implements OnInit {
   };
 
   viewPromotion = false;
+
+  viewRuleta = false;
 
   private debounceTimer: any;
 

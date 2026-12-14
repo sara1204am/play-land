@@ -1,0 +1,146 @@
+/* Encima del contenido pero por debajo de los modales (z 9999) y del footer fijo (48px). */
+.xa-invite {
+    position: fixed;
+    left: 20px;
+    bottom: 64px;
+    z-index: 998;
+    width: min(300px, calc(100vw - 110px));
+    padding: 14px 16px 14px;
+    border-radius: 18px;
+    background: #fff;
+    border: 2px solid #BBDEFB;
+    box-shadow: 0 14px 30px -12px rgba(13, 43, 84, .45);
+    animation: xa-in .5s .8s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+
+/* Detalle decorativo: franja de colores de marca */
+.xa-invite::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 18px;
+    right: 18px;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #1565C0 0 33%, #EC407A 33% 66%, #FFD600 66%);
+}
+
+.xa-title {
+    margin: 2px 22px 10px 0;
+    font-size: .9rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #0D2B54;
+}
+
+.xa-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #475569;
+    font-size: .75rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.xa-btn,
+.xa-fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #0D47A1, #1565C0);
+    box-shadow: 0 6px 14px -6px rgba(13, 71, 161, .6);
+    transition: transform .2s ease, background .2s ease;
+}
+
+.xa-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 800;
+}
+
+.xa-fab {
+    position: fixed;
+    left: 20px;
+    bottom: 64px;
+    z-index: 998;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2.5px solid #FFD600;
+}
+
+.xa-btn:hover,
+.xa-fab:hover {
+    transform: translateY(-2px);
+}
+
+.xa-btn:focus-visible,
+.xa-fab:focus-visible,
+.xa-close:focus-visible {
+    outline: 3px solid #FFD600;
+    outline-offset: 2px;
+}
+
+.xa-playing {
+    background: linear-gradient(135deg, #d81b60, #EC407A);
+}
+
+.xa-playing .xa-bell {
+    animation: xa-ring .5s ease-in-out infinite;
+    transform-origin: 50% 10%;
+}
+
+.xa-fab .xa-bell {
+    width: 22px;
+    height: 22px;
+}
+
+.xa-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@keyframes xa-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes xa-ring {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(14deg); }
+    75% { transform: rotate(-14deg); }
+}
+
+@media (max-width: 640px) {
+    .xa-invite {
+        left: 12px;
+        bottom: 60px;
+        padding: 12px 12px 12px 14px;
+    }
+
+    .xa-title { font-size: .82rem; }
+    .xa-fab { left: 12px; bottom: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xa-invite { animation: none; }
+    .xa-playing .xa-bell { animation: none; }
+}
