@@ -1087,7 +1087,10 @@
 @keyframes ruleta-fab-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 640px) {
-    .ruleta-fab { padding: 10px; bottom: 128px; }
+    /* En celular va arriba a la derecha: abajo lo tapaba el botón flotante de Vercel. */
+    .ruleta-fab { padding: 10px; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; bottom: auto; }
+    /* Hueco para que el botón no tape el buscador cuando este queda fijo arriba. */
+    .search-bar-inner .search-field { padding-right: 60px; }
     .ruleta-fab svg { width: 30px; height: 30px; }
     .ruleta-fab-label { display: none; }
 }
